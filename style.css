@@ -1,0 +1,213 @@
+:root{
+  --ink:#1c2230;
+  --slate:#4a5568;
+  --paper:#ffffff;
+  --panel:#12203a;
+  --panel-ink:#dbe4f0;
+  --accent:#3ea6a0;
+  --line:#e2e6ec;
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Source Sans 3', sans-serif;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  background:#e9ecf1;
+  font-family:var(--font-body);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+.page{
+  max-width:1000px;
+  margin:32px auto;
+  display:grid;
+  grid-template-columns:270px 1fr;
+  background:var(--paper);
+  box-shadow:0 10px 40px rgba(18,32,58,0.15);
+  min-height:1200px;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  background:var(--panel);
+  color:var(--panel-ink);
+  padding:44px 30px;
+  position:relative;
+}
+.sidebar::after{
+  content:"";
+  position:absolute;
+  top:0; right:0;
+  width:4px; height:100%;
+  background:linear-gradient(180deg,var(--accent),transparent 70%);
+}
+
+.id-block{margin-bottom:40px;}
+.eyebrow{
+  font-family:var(--font-display);
+  font-size:11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin:0 0 10px;
+}
+.id-block h1{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:28px;
+  line-height:1.15;
+  margin:0;
+  color:#fff;
+}
+
+.sidebar-section{margin-bottom:30px;}
+.sidebar-section h2{
+  font-family:var(--font-display);
+  font-size:12px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin:0 0 14px;
+  padding-bottom:8px;
+  border-bottom:1px solid rgba(219,228,240,0.18);
+}
+
+.contact-list{list-style:none;margin:0;padding:0;}
+.contact-list li{
+  font-size:13px;
+  line-height:1.5;
+  margin-bottom:12px;
+  color:var(--panel-ink);
+  word-break:break-word;
+}
+.contact-list .label{
+  display:block;
+  font-size:10px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:2px;
+}
+
+.tag-list{list-style:none;margin:0;padding:0;}
+.tag-list li{
+  font-size:13px;
+  line-height:1.4;
+  padding:7px 0;
+  border-bottom:1px dashed rgba(219,228,240,0.15);
+  color:var(--panel-ink);
+}
+.tag-list li:last-child{border-bottom:none;}
+.tag-list.inline{display:flex; gap:10px;}
+.tag-list.inline li{border-bottom:none; padding:0;}
+
+/* ---------- MAIN ---------- */
+.main{
+  padding:48px 46px;
+}
+
+.block{margin-bottom:38px;}
+.block:last-child{margin-bottom:0;}
+
+.section-title{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  font-family:var(--font-display);
+  font-size:19px;
+  font-weight:600;
+  letter-spacing:0.01em;
+  color:var(--panel);
+  margin:0 0 18px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--panel);
+}
+.section-title .num{
+  font-size:12px;
+  font-weight:600;
+  color:var(--accent);
+  letter-spacing:0.08em;
+}
+
+.objective{
+  font-size:14.5px;
+  line-height:1.7;
+  color:var(--slate);
+  margin:0;
+}
+
+.entry{
+  margin-bottom:26px;
+  padding-left:16px;
+  border-left:2px solid var(--line);
+  position:relative;
+}
+.entry::before{
+  content:"";
+  position:absolute;
+  left:-5px; top:4px;
+  width:8px; height:8px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.entry:last-child{margin-bottom:0;}
+.entry.compact{margin-bottom:16px;}
+
+.entry-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:8px;
+  flex-wrap:wrap;
+}
+.entry-head h3{
+  font-family:var(--font-display);
+  font-size:15.5px;
+  font-weight:600;
+  margin:0 0 2px;
+  color:var(--ink);
+}
+.entry-head .org{
+  font-size:13px;
+  color:var(--accent);
+  margin:0;
+  font-weight:600;
+}
+.entry-head .date{
+  font-size:12px;
+  color:var(--slate);
+  white-space:nowrap;
+  font-weight:600;
+  padding-top:2px;
+}
+
+.entry ul{
+  margin:0;
+  padding-left:18px;
+}
+.entry ul li{
+  font-size:13.5px;
+  line-height:1.6;
+  color:var(--slate);
+  margin-bottom:5px;
+}
+.entry ul li::marker{
+  color:var(--accent);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:760px){
+  .page{grid-template-columns:1fr; margin:0;}
+  .sidebar::after{display:none;}
+  .main{padding:34px 24px;}
+}
+
+/* ---------- PRINT ---------- */
+@media print{
+  body{background:#fff;}
+  .page{box-shadow:none; margin:0; max-width:100%;}
+}
