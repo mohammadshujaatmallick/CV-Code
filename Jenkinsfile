@@ -16,11 +16,10 @@ pipeline {
                         echo "Repository exists. Pulling latest changes..."
                         
                         dir(env.TARGET_DIR) {
-                            sh 'git pull origin ${env.branch}'
+                            sh "git pull origin ${env.BRANCH}"
                         }
                     } else {
                         echo "Repository not found. Cloning..."
-
                         dir(env.TARGET_DIR) {
                             git(
                                 branch: env.BRANCH,
